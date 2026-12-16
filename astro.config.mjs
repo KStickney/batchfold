@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // The tool does its work in the browser, so hosting stays free and there is
 // no backend to attack.
 export default defineConfig({
-  site: 'https://batchfold.com',
+  site: 'https://batchfold.northpointdev.workers.dev',
   output: 'static',
   // sitemap-index.xml + sitemap-0.xml at the site root. 404 never gets an entry.
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],

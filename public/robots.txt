@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://batchfold.com/sitemap-index.xml
+Sitemap: https://batchfold.northpointdev.workers.dev/sitemap-index.xml

@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Batchfold',
-  url: 'https://batchfold.com',
+  url: 'https://batchfold.northpointdev.workers.dev',
   tagline: 'Whole folders, converted.',
   email: 'hello@batchfold.com',
 } as const;

@@ -2,7 +2,7 @@
 
 Batch tools for whole folders, in the browser. No upload, no account, no file limit.
 
-Live site: <https://batchfold.com>
+Live site: <https://batchfold.northpointdev.workers.dev>
 
 ## Tools
 
