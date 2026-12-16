@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_LOCALE, localizePath, useTranslations } from '../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+---
+
+<BaseLayout title={t('notFound.title')} description={t('notFound.metaDescription')} path="/404/" noindex>
+  <div class="container" style="padding-top: var(--s-8);">
+    <div class="prose">
+      <p class="eyebrow mono">404</p>
+      <h1>{t('notFound.title')}</h1>
+      <p class="lede">{t('notFound.body')}</p>
+      <p>
+        <a class="btn btn--primary" href={localizePath('/')}>{t('nav.allTools')}</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

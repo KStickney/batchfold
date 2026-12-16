@@ -1,0 +1,37 @@
+---
+import { DEFAULT_LOCALE, SITE, localizePath, useTranslations } from '../lib/i18n';
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+const t = useTranslations(DEFAULT_LOCALE);
+
+const nav = [
+  { href: localizePath('/'), label: t('nav.tools'), match: '/' },
+  { href: localizePath('/about/'), label: t('nav.about'), match: '/about/' },
+  { href: localizePath('/contact/'), label: t('nav.contact'), match: '/contact/' },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href={localizePath('/')} aria-label={`${SITE.name} — ${SITE.tagline}`}>
+      <span class="wordmark__mark" aria-hidden="true">bf</span>
+      <span>{SITE.name}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          data-hide-sm={item.match === '/contact/' ? '' : undefined}
+          aria-current={path === item.match ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <span class="badge badge--quiet" title={t('footer.promise')}>{t('site.noUpload')}</span>
+    </nav>
+  </div>
+</header>

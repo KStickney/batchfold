@@ -1,0 +1,34 @@
+---
+/* Ad slot with a reserved height, so the ad never moves the page when it loads.
+   Phase 6 fills the box with the AdSense unit and adds the consent gate.
+   Rules: never above the primary action, never during a running job. */
+interface Props {
+  /** 'inline' sits in the content column. 'side' is desktop only. 'wide' is a short banner. */
+  variant?: 'inline' | 'side' | 'wide';
+  label?: string;
+  /** Stable slot name, so each unit can be measured on its own. */
+  id?: string;
+  /** Hide on narrow screens, to keep the mobile page to two ad units. */
+  hiddenOnMobile?: boolean;
+}
+
+const {
+  variant = 'inline',
+  label = 'Advertisement',
+  id,
+  hiddenOnMobile = false,
+} = Astro.props;
+---
+
+<aside
+  class:list={[
+    'ad-slot',
+    variant === 'side' && 'ad-slot--side',
+    variant === 'wide' && 'ad-slot--wide',
+    hiddenOnMobile && 'ad-slot--mobile-hidden',
+  ]}
+  aria-label={label}
+  data-ad-slot={id ?? variant}
+>
+  <span>{label}</span>
+</aside>

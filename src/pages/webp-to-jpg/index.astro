@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolPanel from '../../components/ToolPanel.astro';
+import { ACCEPT, jobStrings, toolCopy } from '../../lib/tool-copy';
+import { DEFAULT_LOCALE, SITE, useTranslations } from '../../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+const copy = toolCopy(t, 'webp');
+const strings = jobStrings(t, copy, 'webp');
+const path = '/webp-to-jpg/';
+
+const faqs = [
+  {
+    q: 'What is a WebP file?',
+    a: 'WebP is an image format made by Google for the web. It is often 25 to 35 percent smaller than a JPG at the same visual quality, and it can have transparency. This is why websites and phone apps serve it. Desktop software is the problem: older editors, office suites, print shops and many upload forms still expect JPG or PNG.',
+  },
+  {
+    q: 'Why did my download become WebP?',
+    a: 'Chrome, Edge and some phone browsers save an image as WebP when the site serves it that way. The picture looks normal in the browser, then a form on another site refuses it, or your photo app cannot find it. Converting the file to JPG fixes the second half of the trip.',
+  },
+  {
+    q: 'Does Batchfold upload my images?',
+    a: 'No. The files are read from the folder you pick and the JPGs are written by your own browser. There is no server that receives images, so nothing can leak or expire.',
+  },
+  {
+    q: 'Are the JPG files the same size?',
+    a: 'The pixel size is the same. The file can be larger than the WebP, because JPG compresses less well. That is the trade for a format that every program can open. At quality 75 the difference is small.',
+  },
+  {
+    q: 'What happens to transparent WebP images?',
+    a: 'JPG has no transparency, so Batchfold places the image on white. A logo or an icon keeps its shape and loses its see-through background. If you need the transparency, keep the original or convert to PNG instead.',
+  },
+  {
+    q: 'Can it convert animated WebP files?',
+    a: 'The first frame is converted. A JPG cannot hold an animation, so the movement is lost. Keep the original if the animation matters.',
+  },
+  {
+    q: 'How many files can I convert at once?',
+    a: 'Up to 10,000 files in one run, 80 MB per file and 8 GB in total. There is no daily limit and no account. The work runs at the speed of your own computer.',
+  },
+  {
+    q: 'Where do the JPG files go?',
+    a: 'Into a new subfolder called JPG inside the folder you picked, unless you choose to save next to the originals with a -jpg suffix. Batchfold never overwrites and never deletes an original.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'WebP Folder Converter',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: copy.metaDescription,
+      url: new URL(path, SITE.url).href,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Batchfold', item: SITE.url },
+        { '@type': 'ListItem', position: 2, name: 'WebP to JPG', item: new URL(path, SITE.url).href },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={copy.title} description={copy.metaDescription} path={path} jsonLd={jsonLd}>
+  <ToolPanel copy={copy} strings={strings} slug="webp" accept={ACCEPT.webp ?? []}>
+    <section class="prose help">
+      <h2>What a WebP file is</h2>
+      <p>
+        WebP is an image format that Google released in 2010 for the web. It uses a newer
+        compression method than JPG, so the same picture takes less space: usually a quarter
+        to a third less at the same quality. It can also hold transparency and short
+        animations, which JPG cannot.
+      </p>
+      <p>
+        That is why nearly every large website serves WebP. Your browser downloads the smaller
+        file, shows it, and you never see the format. The trouble starts when the image leaves
+        the browser: it lands in a download folder, and the next program in the chain has never
+        heard of WebP.
+      </p>
+
+      <h2>Why a WebP file will not open in some programs</h2>
+      <p>
+        Browsers support WebP well. Desktop software often does not. Word and PowerPoint older
+        than 2021 usually refuse it. Photo editors from before 2019, most print shop systems,
+        many job portals and a lot of simple upload forms accept only JPG, PNG or GIF. Some
+        forms accept the file and then fail silently, which is the worst case, because you think
+        the upload worked.
+      </p>
+
+      <h2>When converting is the right move</h2>
+      <ul>
+        <li>A job application, a government portal or a school system rejects the image.</li>
+        <li>A slide deck, a document or an older editor shows an empty box.</li>
+        <li>You need to send images to a print shop or a client on Windows.</li>
+        <li>You saved a folder from a website and want a normal photo folder.</li>
+      </ul>
+
+      <h2>When to keep the WebP</h2>
+      <p>
+        If the image stays on a website, keep it. WebP loads faster and costs you less
+        bandwidth. The format also keeps transparency, which JPG cannot. Convert a copy for the
+        program that needs it, and keep the original next to it. Batchfold never touches the
+        originals, so both versions can sit side by side.
+      </p>
+
+      <h2>What changes, and what stays the same</h2>
+      <p>
+        The picture keeps its size in pixels and its colours. The file name stays the same, and
+        subfolders keep their order. What changes is the container: JPG uses 8 bits per channel
+        and lossy compression, so a transparent WebP gets a white background and an animated
+        WebP becomes a still image of its first frame.
+      </p>
+      <p>
+        Two files that would get the same name are numbered, and the row shows code E016. No
+        original is ever overwritten or deleted. When the source file has photo data, the capture
+        date, the camera and the settings are copied into the JPG. The location is dropped unless
+        you turn on <em>Keep location</em> in Settings.
+      </p>
+
+      <h2>Quality and file size</h2>
+      <p>
+        JPG compresses less efficiently than WebP, so a JPG made from a WebP is usually a little
+        larger. At quality 90 the difference is small and the picture is close to the original.
+        At 75 the JPG is often the same size as the WebP and still clean on a screen. For icons
+        and flat graphics, 90 is the safer choice, because sharp edges show compression first.
+      </p>
+
+      <h2>Limits and failures</h2>
+      <p>
+        One run takes up to 10,000 files, 80 MB per file and 8 GB in total. A file that is not
+        an image is listed and skipped with code E008. A damaged file gets E009. An image above
+        100 megapixels is refused before it is decoded, with E019. A failed file never stops the
+        rest of the run.
+      </p>
+
+      <h2 id="questions">Questions</h2>
+      {faqs.map((faq) => (
+        <>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </>
+      ))}
+
+      <h2>Other folders, other jobs</h2>
+      <p>
+        A folder of iPhone photos is probably HEIC, not WebP. Use
+        <a href="/heic-to-jpg/">HEIC to JPG</a> for those. This page also opens AVIF, PNG, JPG
+        and GIF, so a mixed download folder converts in one pass. If the files only need to be
+        smaller and keep their format, use <a href="/resize-images/">bulk resize</a>. For a PDF
+        that is too large for an upload form, use <a href="/split-pdf-by-size/">Split PDF by size</a>.
+      </p>
+    </section>
+  </ToolPanel>
+</BaseLayout>
+
+<style>
+  .help {
+    margin-top: var(--s-8);
+  }
+</style>

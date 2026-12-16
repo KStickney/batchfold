@@ -1,0 +1,37 @@
+---
+import { DEFAULT_LOCALE, SITE, localizePath, useTranslations } from '../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+const year = new Date().getFullYear();
+
+const links = [
+  { href: localizePath('/'), label: t('footer.tools') },
+  { href: localizePath('/about/'), label: t('footer.about') },
+  { href: localizePath('/privacy/'), label: t('footer.privacy') },
+  { href: localizePath('/terms/'), label: t('footer.terms') },
+  { href: localizePath('/contact/'), label: t('footer.contact') },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a class="wordmark" href={localizePath('/')}>
+          <span class="wordmark__mark" aria-hidden="true">bf</span>
+          <span>{SITE.name}</span>
+        </a>
+        <p class="small muted" style="margin-top: var(--s-2); max-width: 34ch;">
+          {SITE.tagline}
+        </p>
+      </div>
+      <nav aria-label="Footer">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </div>
+    <div class="site-footer__note">
+      <span>{t('footer.promise')}</span>
+      <span>&copy; {year} {SITE.name}. {t('footer.rights')}</span>
+    </div>
+  </div>
+</footer>

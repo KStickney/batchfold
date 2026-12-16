@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolPanel from '../../components/ToolPanel.astro';
+import { ACCEPT, jobStrings, toolCopy } from '../../lib/tool-copy';
+import { DEFAULT_LOCALE, SITE, useTranslations } from '../../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+const copy = toolCopy(t, 'resize');
+const strings = jobStrings(t, copy, 'resize');
+const path = '/resize-images/';
+
+const faqs = [
+  {
+    q: 'How does the size setting work?',
+    a: 'You give one number: the longest side in pixels. Every photo is scaled down until its longer edge is that size, and the shorter edge follows so the picture keeps its shape. A 4032 × 3024 iPhone photo at 1920 becomes 1920 × 1440. A photo that is already smaller is left at its own size.',
+  },
+  {
+    q: 'Which size should I pick?',
+    a: '1920 pixels is a good default for screens, web pages and most upload forms. 1200 is plenty for email and blog articles. 800 to 1000 is enough for a listing with many photos, a shop thumbnail or a chat. Print is different: for a photo you will print, keep the pixels and change only the JPG quality.',
+  },
+  {
+    q: 'Does resizing change the shape of the photo?',
+    a: 'No. The aspect ratio is kept, so nothing is stretched or squashed. Batchfold does not crop either: the whole picture stays in the frame. If the target form wants an exact square or a fixed 4:5 shape, crop the photo in an editor first, then resize the folder here.',
+  },
+  {
+    q: 'Does it make small photos bigger?',
+    a: 'No. The tool only makes files smaller. A 640-pixel photo in a folder set to 1920 keeps its 640 pixels. Enlarging adds no detail and only makes the file bigger, so Batchfold does not do it.',
+  },
+  {
+    q: 'What format are the resized files?',
+    a: 'JPG, because it opens everywhere and is small. A HEIC, WebP, AVIF, PNG or GIF in the folder becomes a JPG at the new size. A transparent PNG or WebP is placed on white, because JPG has no transparency. The original keeps its own format and is never changed.',
+  },
+  {
+    q: 'Are the photo dates and camera data kept?',
+    a: 'Yes. The capture date, the camera, the lens, the exposure and the ISO are copied into the resized JPG, and the stored pixel size is updated to the new size. The location is dropped unless you turn on Keep location. A photo library still sorts the folder by the day you took the pictures.',
+  },
+  {
+    q: 'Where do the resized photos go?',
+    a: 'By default into a new subfolder called Resized inside the folder you picked. The other option saves next to each original with a -resized suffix. Nothing is overwritten and nothing is deleted, so the full-size originals stay where they were.',
+  },
+  {
+    q: 'How many photos can I resize at once?',
+    a: 'Up to 10,000 files in one run, 80 MB per file and 8 GB in total. There is no daily limit, no account and no watermark. The work runs at the speed of your own computer: a few hundred photos usually take under a minute.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Batch Photo Resizer',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: copy.metaDescription,
+      url: new URL(path, SITE.url).href,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Batchfold', item: SITE.url },
+        { '@type': 'ListItem', position: 2, name: 'Resize images', item: new URL(path, SITE.url).href },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={copy.title} description={copy.metaDescription} path={path} jsonLd={jsonLd}>
+  <ToolPanel
+    copy={copy}
+    strings={strings}
+    slug="resize"
+    accept={ACCEPT.resize ?? []}
+    folder="Resized"
+    suffix="-resized"
+    resize
+  >
+    <section class="prose help">
+      <h2>What bulk resize does</h2>
+      <p>
+        One folder goes in, one folder of smaller photos comes out. You set a single number, the
+        longest side in pixels, and every photo is scaled to fit it. The shape stays the same, the
+        file names stay the same, and the full-size originals stay where they were. A folder of
+        400 photos is one click, not 400.
+      </p>
+      <p>
+        The work happens in your browser. The photos are read from the folder you pick and the
+        smaller copies are written back to your own disk. Nothing is uploaded, so there is no
+        file limit per day and no waiting in a queue.
+      </p>
+
+      <h2>Why the longest side is the right control</h2>
+      <p>
+        Photos come in two shapes: landscape and portrait. If you resize by width only, a portrait
+        photo that is 3024 pixels tall and 4032 wide becomes 1920 wide and still 2560 tall, which
+        is taller than the limit you wanted. If you set the longest side instead, both shapes end
+        up inside the same box: a landscape photo becomes 1920 × 1440, a portrait photo becomes
+        1440 × 1920. One number, both shapes, no photo outside the limit.
+      </p>
+      <p>
+        This matters for upload forms, galleries and email clients that refuse an image because
+        one edge is too long. A 12-megapixel phone photo is 4032 pixels on its long side, which is
+        often twice the limit.
+      </p>
+
+      <h2>What resizing costs in quality</h2>
+      <p>
+        A smaller photo holds fewer pixels, so fine detail goes away. That is the point: the file
+        gets much smaller. Batchfold scales in even steps rather than in one jump, because a big
+        jump loses thin lines and makes edges look jagged. One pass at the end writes the JPG at
+        the quality you choose.
+      </p>
+      <p>
+        At quality 90 a resized photo is close to the original at screen size. At 75 the file is
+        about a third smaller and still clean on a phone or a laptop. Below 70 you start to see
+        soft edges in hair, text and leaves. The two settings work together: a 4032-pixel photo at
+        1920 and quality 85 is usually a tenth of the original file, with no visible loss on a
+        screen.
+      </p>
+
+      <h2>What happens to the dates and the camera data</h2>
+      <p>
+        Resizing is not the same as stripping. The capture date, the camera make and model, the
+        lens, the exposure time, the aperture and the ISO are copied into every resized JPG, and
+        the stored pixel size is set to the new size. Photo libraries still sort the folder by the
+        day you took the pictures, not the day you resized them.
+      </p>
+      <p>
+        The location is dropped by default. Turn on <em>Keep location</em> in Settings if the
+        photos need their GPS position. The thumbnail, the maker note and the embedded preview are
+        dropped, because they would describe the old, larger image.
+      </p>
+
+      <h2>Names, subfolders and clashes</h2>
+      <p>
+        Every resized file keeps the name of its photo, with a <code>.jpg</code> extension. All
+        output lands in one folder, so two photos with the same name from two different
+        subfolders cannot both keep it: the second one gets a number, and its row shows code E016.
+        No file is ever replaced, which is why the number is added instead.
+      </p>
+      <p>
+        One thing to know before you start: the output is flat. A folder tree with
+        <code>2024/</code> and <code>2025/</code> gives you one <code>Resized/</code> folder with
+        every photo in it, not a matching tree. The names stay, the folder structure does not.
+      </p>
+
+      <h2>Common jobs for a bulk resize</h2>
+      <ul>
+        <li>A web form or a job portal refuses photos that are too large.</li>
+        <li>A property listing or a shop needs images under a few hundred kilobytes.</li>
+        <li>An email with 40 photos should arrive, not bounce.</li>
+        <li>A slide deck should open quickly on someone else's laptop.</li>
+        <li>An old phone or tablet fills up, and you want smaller copies to keep.</li>
+      </ul>
+
+      <h2>When not to resize</h2>
+      <p>
+        Keep the full-size file if you plan to print, to crop hard, or to edit the photo later.
+        Pixels you removed are gone; they cannot be added back. Batchfold never changes your
+        originals, so the safe pattern is simple: resize a copy for the place that needs a small
+        file, and keep the original next to it.
+      </p>
+
+      <h2>Limits, and what happens when a file fails</h2>
+      <p>
+        One run takes up to 10,000 files, 80 MB per file and 8 GB in total. Images above 100
+        megapixels are refused before they are decoded, so a bad file cannot freeze the tab. A
+        file that is not an image is listed and skipped with code E008; a damaged one gets E009.
+        A failure never stops the run. You can stop at any time, and the files that already
+        finished stay saved.
+      </p>
+
+      <h2 id="questions">Questions</h2>
+      {faqs.map((faq) => (
+        <>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </>
+      ))}
+
+      <h2>Other folders, other jobs</h2>
+      <p>
+        This page opens HEIC, AVIF, WebP, PNG, JPG and GIF. If the problem is the format rather
+        than the size, use <a href="/heic-to-jpg/">HEIC to JPG</a> or
+        <a href="/webp-to-jpg/">WebP to JPG</a> instead. They keep the original pixel size. For a
+        PDF that is too large for an upload form, use
+        <a href="/split-pdf-by-size/">Split PDF by size</a>.
+      </p>
+    </section>
+  </ToolPanel>
+</BaseLayout>
+
+<style>
+  .help {
+    margin-top: var(--s-8);
+  }
+</style>

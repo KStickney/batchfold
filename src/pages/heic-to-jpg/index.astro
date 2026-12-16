@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolPanel from '../../components/ToolPanel.astro';
+import { ACCEPT, jobStrings, toolCopy } from '../../lib/tool-copy';
+import { DEFAULT_LOCALE, SITE, useTranslations } from '../../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+const copy = toolCopy(t, 'heic');
+const strings = jobStrings(t, copy, 'heic');
+const path = '/heic-to-jpg/';
+
+const faqs = [
+  {
+    q: 'What is a HEIC file?',
+    a: 'HEIC is the photo format Apple uses on the iPhone by default. It is the HEIF container with images compressed by HEVC. The same picture takes about half the space of a JPG, and the file also carries a depth map and the date. Windows, Android and most upload forms do not read it.',
+  },
+  {
+    q: 'Can Windows 11 open HEIC files now?',
+    a: 'Only with the HEIF Image Extension from the Microsoft Store, and sometimes a second HEVC codec that costs money. Many Windows PCs still do not have it, and most upload forms and email previews do not use it either. A JPG works everywhere with no extra parts.',
+  },
+  {
+    q: 'Does Batchfold upload my photos?',
+    a: 'No. The page reads the files from the folder you pick and does the work in your browser. There is no server that receives images, so no photo can leak, expire or be looked at.',
+  },
+  {
+    q: 'Where do the JPG files go?',
+    a: 'By default into a new subfolder called JPG inside the folder you picked. The other option saves next to each original with a -jpg suffix. Batchfold never overwrites an original photo and never deletes one.',
+  },
+  {
+    q: 'How many photos can I convert at once?',
+    a: 'Up to 10,000 files in one run, 80 MB per file, and 8 GB in total. There is no daily limit and no sign-up. The work lasts as long as your computer takes, usually a few minutes for a few hundred photos.',
+  },
+  {
+    q: 'Is the JPG the same picture as the HEIC?',
+    a: 'Yes, at the same size and with the same colours, as plain 8-bit JPG. What you lose is the extra data in the HEIC: HDR, the depth map, the Live Photo video and the embedded thumbnail. What you gain is a file that opens everywhere.',
+  },
+  {
+    q: 'Which quality should I choose?',
+    a: '90 is close to the original and the best default. 75 makes files about a third smaller and is still fine for screens and email. Below 70 you start to see soft edges in fine detail such as hair, text and leaves.',
+  },
+  {
+    q: 'What happens to the date of the photo?',
+    a: 'The capture date is copied into the JPG as photo data (Exif), together with the camera, the lens, the exposure and the ISO. That is the date most programs and photo libraries show. The file date on disk stays the time you converted, because a browser cannot set a file date. The GPS position is dropped unless you turn on Keep location.',
+  },
+  {
+    q: 'Which photo data is copied, and which is dropped?',
+    a: 'The date, the camera make and model, the lens, the exposure time, the aperture, the ISO, the flash and the colour space are copied. The orientation is reset to 1 because the pixels are already turned the right way. The thumbnail, the maker note and the location are dropped. Maker notes use internal offsets that break in a new file, and a location is easy to add back but impossible to take out after you share the photo.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'HEIC Folder Converter',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: copy.metaDescription,
+      url: new URL(path, SITE.url).href,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Batchfold', item: SITE.url },
+        { '@type': 'ListItem', position: 2, name: 'HEIC to JPG', item: new URL(path, SITE.url).href },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={copy.title} description={copy.metaDescription} path={path} jsonLd={jsonLd}>
+  <ToolPanel copy={copy} strings={strings} slug="heic" accept={ACCEPT.heic ?? []} folder="JPG">
+    <section class="prose help">
+      <h2>What a HEIC file is</h2>
+      <p>
+        An iPhone does not save JPGs by default. It saves HEIC: the HEIF container with photos
+        compressed by HEVC, the same video codec that plays 4K films. A HEIC photo is about half
+        the size of the same photo as a JPG, and it can also carry a depth map, an HDR version
+        and a short video. That is why Apple chose it.
+      </p>
+      <p>
+        The catch is the rest of the world. Windows needs an extension from the Microsoft Store
+        to read the file. Android phones often show it as a grey box. Web forms, email previews,
+        printers and older editors refuse it. The file is fine. The path from the file to the
+        other program is missing.
+      </p>
+
+      <h2>Why Windows, Android and most websites will not open it</h2>
+      <p>
+        JPG has been part of every operating system since the 1990s, so software can safely
+        assume it is there. HEIC arrived in 2017 and is covered by patents, so each program has
+        to licence and ship a decoder. Most do not. A website with an upload form usually
+        accepts JPG, PNG and sometimes WebP, and stops there.
+      </p>
+      <p>
+        Renaming <code>IMG_2481.HEIC</code> to <code>IMG_2481.JPG</code> does not help. The
+        name changed, the bytes did not. The program still sees HEVC inside and still cannot
+        read it.
+      </p>
+
+      <h2>When converting is the right move</h2>
+      <ul>
+        <li>A form or a portal rejects the photo, or accepts it and shows nothing.</li>
+        <li>You want to send a camera roll to a Windows PC, an Android phone or a printer.</li>
+        <li>You need to put photos in a slide deck, a document or an older editor.</li>
+        <li>You are handing files to a client who should not need a new program to see them.</li>
+      </ul>
+
+      <h2>When you should not convert</h2>
+      <p>
+        Keep the HEIC files if the photos stay inside Apple's world. The originals are smaller,
+        they keep HDR and depth, and a Mac, an iPhone or an iPad opens them without help. Convert
+        a copy for the other side, not the only copy you have. Batchfold never touches your
+        originals, so both versions can sit in the same folder.
+      </p>
+      <p>
+        Do not convert a photo you plan to edit hard. A JPG is an 8-bit file with lossy
+        compression. Each save loses a little more. Edit from the HEIC if your editor can read
+        it.
+      </p>
+
+      <h2>What Batchfold keeps, and what it changes</h2>
+      <p>
+        Every JPG keeps the file name of its photo, and subfolders keep their order, so a camera
+        roll stays a camera roll. Two files that end up with the same name get a number, and the
+        row is marked with code E016 so you can see it. Nothing is overwritten and nothing is
+        deleted.
+      </p>
+      <p>
+        The photo data comes with the file. The capture date, the camera, the lens, the exposure
+        and the ISO are written into every JPG, so a photo library still sorts the folder by the
+        day you took the pictures, not the day you converted them. The orientation is set to 1
+        because the pixels are already turned. The location is dropped by default; turn on
+        <em>Keep location</em> in Settings if you need it.
+      </p>
+      <p>
+        Photos with transparency, such as a PNG or a WebP with an alpha channel, are placed on
+        white, because JPG has no alpha channel. A transparent logo becomes a white logo, not a
+        black one.
+      </p>
+
+      <h2>Quality, file size and how to choose</h2>
+      <p>
+        The quality slider sets the JPG encoder. At 90 the file is close to the original and
+        still a small fraction of an uncompressed image. At 75 it is about a third smaller and
+        fine for screens. Below 70 the encoder starts to smooth fine detail: hair, text, leaves,
+        brickwork. A photo of a document is the worst case, so keep that at 90 or higher.
+      </p>
+      <p>
+        As a rough guide from our own test set: a 701 KB HEIC became a 418 KB JPG at quality 90.
+        The JPG is smaller here because the HEIC carried extra data that a JPG cannot hold.
+      </p>
+
+      <h2>Limits, and what happens when a file fails</h2>
+      <p>
+        One run takes up to 10,000 files, 80 MB per file and 8 GB in total. Files that are not
+        images, files that are damaged and images above 100 megapixels are listed but skipped.
+        Each one gets a code, so a failure never stops the run and never hides. A damaged file
+        is reported with E009; a file that is too big with E006.
+      </p>
+
+      <h2>Where the work happens</h2>
+      <p>
+        The converter is a set of files your browser downloads once. The HEIC decoder is a
+        WebAssembly module that runs in a background thread on your own machine. No photo, no
+        file name and no folder name is sent anywhere. Ads on this page are separate from the
+        tool and never see a file.
+      </p>
+
+      <h2 id="questions">Questions</h2>
+      {faqs.map((faq) => (
+        <>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </>
+      ))}
+
+      <h2>Other folders, other jobs</h2>
+      <p>
+        This page also converts AVIF, WebP, PNG and JPG files, because a camera roll is rarely
+        one format. For a folder of browser images, use
+        <a href="/webp-to-jpg/">WebP to JPG</a>. To shrink a folder instead of changing its
+        format, use <a href="/resize-images/">bulk resize</a>. To cut a large PDF into parts
+        under an upload limit, use <a href="/split-pdf-by-size/">Split PDF by size</a>.
+      </p>
+    </section>
+  </ToolPanel>
+</BaseLayout>
+
+<style>
+  .help {
+    margin-top: var(--s-8);
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PdfPanel from '../../components/PdfPanel.astro';
+import { pdfCopy, pdfStrings } from '../../lib/tool-copy';
+import { DEFAULT_LOCALE, SITE, useTranslations } from '../../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+const copy = pdfCopy(t, 'split');
+const strings = pdfStrings(t, copy, 'split');
+const path = '/split-pdf-by-size/';
+
+const faqs = [
+  {
+    q: 'How does Batchfold decide where to split?',
+    a: 'It adds whole pages to a part in their original order. It keeps adding pages while the part stays under the limit you set. When the next page does not fit, that page starts a new part. A page is never cut in half, so a scan of a page stays one page.',
+  },
+  {
+    q: 'What size should I pick?',
+    a: 'Use the limit of the place that will receive the file. 10 MB is a common upload limit, 20 to 25 MB is common for email. Batchfold counts 1 MB as 1,000,000 bytes, slightly less than a computer megabyte, so a part marked under 10 MB also fits a strict 10 MB form.',
+  },
+  {
+    q: 'Does splitting lower the quality of the pages?',
+    a: 'No. Each page is copied into the new file as it is. Text stays selectable, images keep their full resolution, and nothing is re-compressed. The parts together can be a little larger than the original, because shared fonts and images are stored once in each part.',
+  },
+  {
+    q: 'What are the parts called?',
+    a: 'A file called Scan.pdf becomes Scan-part1.pdf, Scan-part2.pdf and so on, in the same page order as the original. They go into a new subfolder called Split, or next to the original with the next-to-originals option. A PDF that is already under the limit is not split: it is copied into Split unchanged, or left alone in next-to-originals mode.',
+  },
+  {
+    q: 'Are bookmarks, forms and signatures kept?',
+    a: 'The pages keep their text, images and page links. Document-level items such as bookmarks, form fields, layers and digital signatures are not copied into the parts. Keep the original PDF as the master copy, and check a part before you send a form or a signed document.',
+  },
+  {
+    q: 'What happens if a single page is bigger than the limit?',
+    a: 'A page cannot be split without cutting content, so Batchfold saves that page as its own part and marks the row with code E022. Raise the limit above that page and run again to get parts that pass. Most often the cause is one large scanned image or a full-page photo.',
+  },
+  {
+    q: 'Can Batchfold open a locked PDF?',
+    a: 'No. A PDF with a password is refused with code E021, and the rest of the folder still runs. Open the file in a PDF reader, enter the password and save an unlocked copy first. A PDF that only blocks printing or copying is usually still readable and can be split.',
+  },
+  {
+    q: 'How many PDFs can I split at once?',
+    a: 'Up to 10,000 files in one run, 80 MB per PDF and 8 GB in total. There is no daily limit, no account and no watermark. The work runs on your own computer, so a folder of forms or invoices is usually done in under a minute. Nothing is uploaded.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'PDF Splitter by Size',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: copy.metaDescription,
+      url: new URL(path, SITE.url).href,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Batchfold', item: SITE.url },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Split PDF by size',
+          item: new URL(path, SITE.url).href,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={copy.title} description={copy.metaDescription} path={path} jsonLd={jsonLd}>
+  <PdfPanel copy={copy} strings={strings} slug="split" folder="Split">
+    <section class="prose help">
+      <h2>What splitting a PDF by size does</h2>
+      <p>
+        A scan, a bank statement or a finished report can be one PDF of 40 pages and 50 MB. The
+        place that needs it, a tax portal, a mailbox or a job form, takes 10 MB. Batchfold cuts
+        that file into parts under the limit, in page order, without changing the pages. Pick the
+        folder, set the limit in megabytes, and the parts land in a new folder called Split.
+      </p>
+      <p>
+        The work happens in your browser. The PDFs are read from the folder you pick and the parts
+        are written back to your own disk. Nothing is uploaded, so confidential invoices and
+        medical letters never leave your computer.
+      </p>
+
+      <h2>Why a PDF that is too big cannot just be compressed</h2>
+      <p>
+        Most of the size of a PDF comes from the scanned images inside it. A 300 dpi colour scan is
+        often a large JPEG per page. Recompressing those images to make one smaller file would
+        soften the text and can make it unreadable. Cutting the document into smaller PDFs keeps
+        every page exactly as sharp as the original, and each part is a normal PDF that opens in
+        any reader.
+      </p>
+      <p>
+        The other option is a ZIP file, but most upload forms do not accept one. Zip also saves
+        little on a PDF: JPEG images are already compressed, so a 50 MB PDF inside a ZIP is often
+        still 49 MB. Splitting by page is the reliable way to get under the limit.
+      </p>
+
+      <h2>How Batchfold packs the pages into parts</h2>
+      <p>
+        The tool walks through the pages in order and adds them to the current part until the next
+        page would push the file over the limit. That page starts the next part. The result is the
+        smallest number of parts for that limit, with no half pages and no pages out of order. If a
+        single page is bigger than the limit, it becomes its own part and the row gets code E022,
+        because the page cannot be cut.
+      </p>
+      <p>
+        Sizes are counted as 1 MB = 1,000,000 bytes. That is about 5% less than the 1,048,576
+        bytes some systems call a megabyte, so a part that shows 9.4 MB in the table fits a form
+        that allows 10 MB. Each part needs a small amount of room for its own index and page
+        setup, and Batchfold measures the real file after saving it, not an estimate.
+      </p>
+
+      <h2>What stays the same, and what does not</h2>
+      <p>
+        The pages stay the same: text, images, vector drawings and page links keep their quality
+        and position. The part files are built as new PDFs, so items that belong to the whole
+        document rather than to a page are not copied. That includes bookmarks, form fields,
+        optional content layers and digital signatures. If one of those matters, keep the original
+        file as the master and use the parts only for the upload.
+      </p>
+      <p>
+        Password-protected PDFs are refused with code E021. Open the file in a reader, enter the
+        password and save an unlocked copy, then run the folder again. A damaged PDF gets E009 and
+        does not stop the other files.
+      </p>
+
+      <h2>What size to choose</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Where the file goes</th>
+            <th>Typical limit</th>
+            <th>Setting to use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Government or tax portal</td>
+            <td>5 to 10 MB</td>
+            <td>4 or 9 MB</td>
+          </tr>
+          <tr>
+            <td>Email attachment</td>
+            <td>20 to 25 MB</td>
+            <td>18 MB</td>
+          </tr>
+          <tr>
+            <td>Job portal or school form</td>
+            <td>2 to 10 MB</td>
+            <td>2 or 9 MB</td>
+          </tr>
+          <tr>
+            <td>Print shop or archive upload</td>
+            <td>50 MB or more</td>
+            <td>45 MB</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        When the limit is unclear, pick a number a little under it. A part of 9 MB passes a 10 MB
+        rule even if the form counts megabytes differently from your computer.
+      </p>
+
+      <h2>Files that are not split</h2>
+      <p>
+        A PDF that is already under the limit is not rebuilt. In the new Split folder it is copied
+        unchanged, so the folder is a complete set ready to upload. In next-to-originals mode it
+        is left alone and the row shows <em>No split needed</em>. Files that are not PDFs are
+        listed and skipped with code E008, so a stray receipt photo or note in the folder does not
+        stop the run.
+      </p>
+
+      <h2>Names, clashes and subfolders</h2>
+      <p>
+        Every part keeps the name of its PDF and adds a part number: <code>Scan.pdf</code> becomes
+        <code>Scan-part1.pdf</code>, <code>Scan-part2.pdf</code>. All output is flat in one folder,
+        so two files with the same name from different subfolders get a number and code E016. No
+        original is overwritten and nothing is deleted.
+      </p>
+
+      <h2>Limits, and what happens when a file fails</h2>
+      <p>
+        One run takes up to 10,000 files, 80 MB per PDF and 8 GB in total. There is no page limit
+        written into the tool, but a very long PDF takes longer because each part is checked by
+        saving it and measuring the result. A failure never stops the run. You can stop at any
+        time, and the parts that already finished stay saved.
+      </p>
+
+      <h2 id="questions">Questions</h2>
+      {faqs.map((faq) => (
+        <>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </>
+      ))}
+
+      <h2>Other folders, other jobs</h2>
+      <p>
+        If the problem is the size of photos rather than a PDF, use
+        <a href="/resize-images/">bulk resize</a>. For iPhone photos that other programs will not
+        open, use <a href="/heic-to-jpg/">HEIC to JPG</a> or
+        <a href="/webp-to-jpg/">WebP to JPG</a>.
+      </p>
+    </section>
+  </PdfPanel>
+</BaseLayout>
+
+<style>
+  .help {
+    margin-top: var(--s-8);
+  }
+</style>

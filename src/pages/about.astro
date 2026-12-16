@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_LOCALE, SITE, localizePath, useTranslations } from '../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+---
+
+<BaseLayout title={t('about.title')} description={t('about.metaDescription')} path="/about/">
+  <div class="container" style="padding-top: var(--s-7);">
+    <div class="prose">
+      <h1>{t('about.title')}</h1>
+      <p class="lede">{t('about.body')}</p>
+
+      <h2>What we will not do</h2>
+      <ul>
+        <li>We do not upload your files. There is no server that receives them.</li>
+        <li>We do not overwrite or delete your originals.</li>
+        <li>We do not ask for an account to do a one-minute job.</li>
+        <li>We do not limit how many files you convert.</li>
+      </ul>
+
+      <h2>How the site pays for itself</h2>
+      <p>
+        Batchfold is free. It is paid for by ads on the pages around the tools. The ads are kept
+        to a few fixed places, they never sit on top of the tool, and they never appear while a
+        job is running.
+      </p>
+
+      <h2>Where the tools run</h2>
+      <p>
+        Every tool is a set of files your browser downloads once. The work runs on your own
+        computer. That is why there is no upload step, no waiting queue and no file limit.
+      </p>
+
+      <p><a href={localizePath('/contact/')}>Write to us</a> if a file fails or a page is wrong.</p>
+      <p class="small muted">Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </div>
+</BaseLayout>

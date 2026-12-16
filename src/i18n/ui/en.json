@@ -1,0 +1,196 @@
+{
+  "site": {
+    "noUpload": "No upload",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "tools": "Tools",
+    "about": "About",
+    "contact": "Contact",
+    "allTools": "All tools"
+  },
+  "footer": {
+    "promise": "Files are converted in your browser. Nothing is uploaded.",
+    "rights": "All rights reserved.",
+    "tools": "Tools",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
+  },
+  "home": {
+    "title": "Batch tools for whole folders",
+    "metaDescription": "Convert, resize and clean a whole folder of files in your browser. No upload, no account, no file limit.",
+    "lede": "Pick a folder. Batchfold works through every file, keeps the names, and saves the results into a new folder. Nothing leaves your device.",
+    "toolsTitle": "Tools",
+    "toolsNote": "One job per page, built for folders rather than single files.",
+    "whyTitle": "Why folders",
+    "why1Title": "The unit is the folder",
+    "why1Body": "Other tools take one file at a time. A phone camera roll, a client delivery or a scan batch is a folder with hundreds of files.",
+    "why2Title": "Nothing is uploaded",
+    "why2Body": "Your files are read and written on your own machine. There is no server to send them to, so there is nothing to leak or expire.",
+    "why3Title": "Your originals stay intact",
+    "why3Body": "Output goes to a new subfolder by default. Batchfold never overwrites and never deletes.",
+    "liveNote": "Live now",
+    "soonNote": "In build"
+  },
+  "tool": {
+    "common": {
+      "badge": "Free · no upload",
+      "dropTitle": "Drop a folder here",
+      "dropHint": "or choose one from your computer",
+      "dropButton": "Choose folder",
+      "dropNote": "Chrome, Edge and Opera save the JPGs straight into the folder. Other browsers download a ZIP.",
+      "step1": "Pick the folder",
+      "step2": "Batchfold converts every photo",
+      "step3": "Open the new JPG folder",
+      "settingsTitle": "Settings",
+      "settingsNote": "Settings are remembered. Your files are not.",
+      "quality": "JPG quality",
+      "qualityNote": "90 is close to the original. 75 gives smaller files.",
+      "outputTitle": "Save to",
+      "outputSub": "New subfolder (recommended)",
+      "outputSibling": "Next to the originals",
+      "keepGps": "Keep location (GPS)",
+      "keepGpsNote": "The date, the camera and the settings are copied into every JPG. The location is dropped unless this is on.",
+  "convertLabel": "Convert {n} photos",
+  "maxDim": "Longest side (pixels)",
+  "maxDimNote": "Photos scale down to fit this size. Smaller photos stay as they are.",
+      "resultTitle": "Results",
+      "colFile": "File",
+      "colBefore": "Before",
+      "colAfter": "After",
+      "colStatus": "Status",
+      "downloadZip": "Download ZIP",
+      "moreTools": "Other tools"
+    },
+    "job": {
+      "chooseFolder": "Choose folder",
+      "chooseAgain": "Choose another folder",
+      "cancel": "Stop",
+      "reset": "Start over",
+      "zipBuilding": "Building the ZIP…",
+      "scanning": "Reading the folder…",
+      "scanned": "{n} photos ready · {size}",
+      "noFiles": "No photos that Batchfold can convert were found in this folder.",
+      "queued": "Ready",
+      "working": "Converting…",
+      "done": "Done",
+      "failed": "Failed",
+      "skippedRow": "Skipped",
+      "stopped": "Stopped",
+      "summary": "{done} of {total} converted",
+      "summarySize": "{before} → {after}",
+      "savedTo": "Saved {n} files into “{folder}”.",
+      "savedBeside": "Saved {n} files next to the originals, with a {suffix} suffix.",
+      "zipReady": "ZIP ready · {size}",
+      "zipTooBig": "The ZIP passed 2 GB. Convert one subfolder at a time.",
+      "stoppedNote": "Stopped. The files that finished are saved.",
+      "more": "Showing the first {n} files. All files are converted.",
+      "scanNote": "Nothing was uploaded. Batchfold read names and sizes only.",
+      "missingFiles": "The folder is empty.",
+      "permission": "Batchfold needs write access to that folder.",
+      "convertNote": "Keep this tab open while it works."
+    },
+    "heic": {
+      "title": "Convert a folder of HEIC photos to JPG",
+      "metaDescription": "Turn a whole folder of iPhone HEIC or HEIF photos into JPG files in your browser. Keeps the file names. No upload, no file limit, free.",
+      "lede": "Pick the folder with your iPhone photos. Batchfold writes JPG copies into a new folder on your computer and never uploads a file."
+    },
+      "webp": {
+  "title": "Convert a folder of WebP images to JPG",
+  "metaDescription": "Turn a whole folder of WebP images into JPG files in your browser. Fixes images that a form, a printer or an old editor will not open. No upload, no file limit, free.",
+  "lede": "Pick the folder with your WebP images. Batchfold writes JPG copies into a new folder on your computer, keeps the names, and never uploads a file."
+ },
+ "resize": {
+  "title": "Resize a whole folder of photos at once",
+  "metaDescription": "Shrink a folder of photos to the size you need, in your browser. One longest side for every image, aspect ratio kept, names kept. No upload, free, no file limit.",
+  "lede": "Pick the folder. Batchfold makes smaller JPG copies at the size you set, keeps every name, and never touches an original.",
+  "dropTitle": "Drop a folder of photos here",
+  "dropNote": "The resized JPGs go into a new Resized folder. Chrome, Edge and Opera write them straight to disk. Other browsers download a ZIP.",
+  "convert": "Resize {n} photos",
+  "step2": "Batchfold makes a smaller copy of every photo",
+  "step3": "Open the new Resized folder",
+  "job": {
+   "working": "Resizing\u2026",
+   "summary": "{done} of {total} resized",
+   "noFiles": "No photos that Batchfold can resize were found in this folder.",
+   "savedTo": "Saved {n} files into \u201c{folder}\u201d."
+  }
+ },
+ "split": {
+  "title": "Split a PDF by size into parts that fit",
+  "metaDescription": "Cut a large PDF into smaller parts under the size limit you set, in your browser. Whole pages only, names kept. No upload, free, no file limit.",
+  "lede": "Pick a folder with PDFs. Batchfold cuts each file that is too large into parts under the size you set, writes them into a new Split folder, and never touches an original.",
+  "dropTitle": "Drop a folder of PDFs here",
+  "dropNote": "The parts go into a new Split folder. Chrome, Edge and Opera write them straight to disk. Other browsers download a ZIP.",
+  "convert": "Split {n} PDFs",
+  "step2": "Batchfold cuts each large PDF into parts that fit",
+  "step3": "Open the new Split folder",
+  "maxSize": "Largest part (MB)",
+  "maxSizeNote": "Parts are kept under this size. Pages are never cut in half.",
+  "job": {
+   "scanning": "Reading the PDFs\u2026",
+   "scanned": "{n} PDFs ready \u00b7 {size}",
+   "noFiles": "No PDF files were found in this folder.",
+   "working": "Splitting\u2026",
+   "unchanged": "No split needed",
+   "partsDone": "Done \u00b7 {n} parts",
+   "summary": "{done} of {total} PDFs processed",
+   "savedTo": "Saved {n} parts into \u201c{folder}\u201d.",
+   "savedBeside": "Saved {n} parts next to the originals.",
+   "noParts": "Every PDF is already under the size limit. Nothing was split.",
+   "error": {
+    "E008": "This file is not a PDF.",
+    "E009": "This PDF is damaged and could not be read."
+   }
+  }
+ }
+  },
+  "errors": {
+    "E001": "This browser cannot write into a folder. Use the ZIP download.",
+    "E002": "Batchfold did not get access to the folder. Pick it again.",
+    "E003": "That is a file, not a folder.",
+    "E004": "No supported images found in this folder.",
+    "E005": "This folder has more files than the limit of 10,000. The first 10,000 are used.",
+    "E006": "This file is larger than the limit of 80 MB.",
+    "E007": "This folder is larger than 8 GB.",
+    "E008": "This is not an image Batchfold can read.",
+    "E009": "This file is damaged and could not be read.",
+    "E010": "Saved, but the date could not be copied.",
+    "E011": "Could not save this file.",
+    "E012": "The disk is full.",
+    "E013": "Stopped by you.",
+    "E014": "The browser ran out of memory. Try a smaller batch.",
+    "E015": "This photo is HDR (10-bit). The JPG is tone-mapped.",
+    "E016": "Two files have the same name. A number was added.",
+    "E017": "The ZIP passed 2 GB. Browsers cannot build it in one part.",
+    "E018": "The converter stopped on this file. It is skipped.",
+    "E019": "This image has more than 100 megapixels. That is too large to decode safely.",
+    "E020": "This page does not convert this format. Open the other Batchfold tool for it.",
+    "E021": "This PDF is locked with a password. Unlock it first, then try again.",
+    "E022": "One page is larger than the size limit, so its part is larger too."
+  },
+  "about": {
+    "title": "About Batchfold",
+    "metaDescription": "Batchfold builds small tools for whole folders. Files stay on your device.",
+    "body": "Batchfold makes small tools for big, boring jobs: a camera roll that will not open, a folder of images that needs one size, a scan that is too large to send. Other tools do one file at a time. Batchfold does the folder."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "metaDescription": "How Batchfold handles your files, your settings and ads."
+  },
+  "terms": {
+    "title": "Terms",
+    "metaDescription": "The terms for using Batchfold."
+  },
+  "contact": {
+    "title": "Contact",
+    "metaDescription": "Write to the Batchfold team."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "metaDescription": "That page does not exist.",
+    "body": "The page you asked for is not here. It may have moved, or the link may be wrong."
+  }
+}

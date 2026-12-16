@@ -1,0 +1,10 @@
+---
+/* Starts ads and analytics on every page. Both read their ids in src/lib/ads.ts.
+   With an empty id the module folds away in the build, so nothing extra ships. */
+---
+
+<script>
+  import { initAds, initAnalytics } from '../lib/ads';
+  initAnalytics();
+  initAds();
+</script>

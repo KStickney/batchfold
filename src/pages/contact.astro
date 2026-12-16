@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_LOCALE, SITE, useTranslations } from '../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+---
+
+<BaseLayout title={t('contact.title')} description={t('contact.metaDescription')} path="/contact/">
+  <div class="container" style="padding-top: var(--s-7);">
+    <div class="prose">
+      <h1>{t('contact.title')}</h1>
+      <p class="lede">
+        Found a file that will not convert? Tell us the format and the error code from the
+        results table. Do not send the file.
+      </p>
+      <p>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <p class="small muted">
+        There is no contact form. A form needs a server, and a server would need to receive your
+        message. Email keeps it simple.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

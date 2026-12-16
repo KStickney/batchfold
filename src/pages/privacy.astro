@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_LOCALE, SITE, useTranslations } from '../lib/i18n';
+
+const t = useTranslations(DEFAULT_LOCALE);
+const updated = '16 December 2026';
+---
+
+<BaseLayout title={t('privacy.title')} description={t('privacy.metaDescription')} path="/privacy/">
+  <div class="container" style="padding-top: var(--s-7);">
+    <div class="prose">
+      <h1>{t('privacy.title')}</h1>
+      <p class="small muted">Last updated: <span class="mono">{updated}</span></p>
+
+      <h2>The short version</h2>
+      <p>
+        Your files are not uploaded. They are read and written by your own browser on your own
+        computer. We have no server that receives images, documents or file names.
+      </p>
+
+      <h2>Files you convert</h2>
+      <p>
+        A tool reads the files you pick and saves new files where you choose. The files stay on
+        your device. We cannot see them, copy them, or read their names.
+      </p>
+
+      <h2>What we store in your browser</h2>
+      <ul>
+        <li>Your settings, such as output quality. Stored in local storage. Small, and never sent to us.</li>
+        <li>
+          During a job, finished files are held in memory until you save them. A page refresh or
+          closing the tab clears them at once. Nothing is written to disk by the browser and
+          nothing is sent to a database.
+        </li>
+        <li>Nothing else. We do not keep your file names and we do not keep a list of folders you opened.</li>
+      </ul>
+      <p>
+        To remove the saved settings, clear site data for batchfold.com in your browser. The
+        tools work without it; they just forget your quality setting.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        We use Cloudflare Web Analytics. It counts page views without cookies and without
+        following you to other sites. It does not see file names or file contents.
+      </p>
+
+      <h2>Ads</h2>
+      <p>
+        This site shows ads from Google AdSense. Google and its partners may use cookies or
+        similar technology to select and measure ads. In the EEA, the UK and Switzerland we ask
+        for your choice with a Google-certified consent message before any ad cookie is set. You
+        can change or withdraw your choice at any time from the link in the footer.
+      </p>
+      <p>
+        Ads are not personalised if you do not consent. The tools work fully with ads blocked.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Because we do not collect personal data, there is usually nothing for us to export or
+        delete. For ad data, use the Google privacy controls, or write to us and we will tell you
+        what applies.
+      </p>
+
+      <h2>Contact</h2>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </div>
+</BaseLayout>
