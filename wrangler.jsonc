@@ -1,0 +1,12 @@
+// Cloudflare Worker with static assets.
+// Astro builds the site into dist/, then Wrangler uploads that folder.
+// No Worker script runs: every request is answered by a static file.
+{
+  "name": "batchfold",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page"
+  }
+}

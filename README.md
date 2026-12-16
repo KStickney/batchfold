@@ -64,16 +64,20 @@ public/        headers, robots.txt, favicon
 PLAN.md        product decisions, limits, error codes and build notes
 ```
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-Connect this repository in Cloudflare Pages and use:
+The site runs as a Cloudflare Worker with static assets. `wrangler.jsonc` points the Worker at `dist/` and serves `404.html` for missing pages. No Worker script runs.
+
+In the Cloudflare dashboard, connect this Git repository (Workers & Pages > Create) and use:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Astro |
+| Production branch | `master` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variable | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory (Path) | `/` |
+| Build variable (optional) | `NODE_VERSION` = `22` |
+| API token | leave the automatic token |
 
 Every push to `master` deploys. `public/_headers` is copied into `dist/` and applied by Cloudflare.
 
