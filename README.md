@@ -20,7 +20,7 @@ Live site: <https://batchfold.northpointdev.workers.dev>
 - Originals are never overwritten and never deleted.
 - Photo data (Exif) is copied into new JPGs by our own code. Location is dropped unless the user turns it on.
 - Settings are saved in `localStorage`. Files live in tab memory only and are gone on refresh or close.
-- Ads and analytics are off until ids are set in `src/lib/ads.ts`.
+- AdSense is on (`ca-pub-9751993301248717`). Ad unit ids and the analytics token are still empty in `src/lib/ads.ts`.
 
 ## Limits
 

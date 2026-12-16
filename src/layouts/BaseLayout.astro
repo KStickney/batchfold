@@ -8,6 +8,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AdBoot from '../components/AdBoot.astro';
+import { ADSENSE_CLIENT } from '../lib/ads';
 import { DEFAULT_LOCALE, SITE, alternateLinks, localizePath } from '../lib/i18n';
 import { useTranslations } from '../lib/i18n';
 
@@ -40,6 +41,15 @@ const fullTitle = path === '/' ? `${SITE.name} — ${title}` : `${title} — ${S
     {alternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.href, SITE.url).href} />
     ))}
+
+    {ADSENSE_CLIENT && (
+      <script
+        is:inline
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
 
     <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)" />
